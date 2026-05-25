@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Socorro To Com Fome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fff8f1;
+color:#333;
+overflow-x:hidden;
+}
+
+header{
+width:100%;
+position:fixed;
+top:0;
+left:0;
+z-index:1000;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.75);
+backdrop-filter:blur(10px);
+}
+
+.logo{
+font-size:2rem;
+font-weight:700;
+color:white;
+}
+
+.logo span{
+color:#ff9800;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+margin-left:25px;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff9800;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 8%;
+background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+color:white;
+}
+
+.hero h1{
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+line-height:1.9;
+max-width:850px;
+margin:auto;
+margin-bottom:35px;
+}
+
+.btn{
+padding:15px 35px;
+background:#ff9800;
+color:white;
+text-decoration:none;
+border-radius:40px;
+font-weight:600;
+transition:0.3s;
+display:inline-block;
+}
+
+.btn:hover{
+transform:scale(1.05);
+background:#ff6f00;
+}
+
+section{
+padding:90px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:20px;
+color:#ff6f00;
+}
+
+.section-subtitle{
+text-align:center;
+max-width:800px;
+margin:auto;
+line-height:1.8;
+margin-bottom:50px;
+}
+
+.categorias-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.categoria-card{
+background:white;
+padding:35px;
+border-radius:25px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+text-align:center;
+transition:0.3s;
+}
+
+.categoria-card:hover{
+transform:translateY(-10px);
+}
+
+.categoria-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.categoria-card h3{
+color:#ff6f00;
+margin-bottom:10px;
+}
+
+.receitas-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+}
+
+.receita-card{
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,0.12);
+transition:0.3s;
+}
+
+.receita-card:hover{
+transform:translateY(-10px);
+}
+
+.receita-card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.receita-content{
+padding:25px;
+}
+
+.receita-content h3{
+color:#ff6f00;
+margin-bottom:15px;
+font-size:1.5rem;
+}
+
+.receita-content p{
+line-height:1.8;
+margin-bottom:15px;
+}
+
+.tempo{
+display:inline-block;
+padding:8px 18px;
+background:#fff2df;
+color:#ff6f00;
+border-radius:30px;
+font-weight:600;
+}
+
+.contato{
+background:linear-gradient(135deg,#ff9800,#ff6f00);
+color:white;
+border-radius:30px;
+}
+
+.contato-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:40px;
+align-items:center;
+}
+
+.contato form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.contato input,
+.contato textarea{
+padding:15px;
+border:none;
+border-radius:15px;
+outline:none;
+}
+
+.contato textarea{
+resize:none;
+height:150px;
+}
+
+.contato button{
+padding:15px;
+border:none;
+border-radius:15px;
+background:#2d2d2d;
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+
+.contato button:hover{
+background:black;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+footer h3{
+margin-bottom:10px;
+}
+
+@media(max-width:900px){
+.hero h1{
+font-size:2.8rem;
+}
+
+nav a{
+margin-left:15px;
+font-size:0.9rem;
+}
+}
+
+@media(max-width:768px){
+header{
+flex-direction:column;
+gap:15px;
+}
+
+.hero h1{
+font-size:2.3rem;
+}
+
+.hero p{
+font-size:1rem;
+}
+
+.section-title{
+font-size:2.2rem;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"> <span>Socorro</span> To Com Fome</div>
+
+<nav>
+<a href="#inicio">Início</a>
+<a href="#categorias">Categorias</a>
+<a href="#receitas">Receitas</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<div>
+<h1>Receitas rápidas para quem vive na correria 🍳</h1>
+<p>
+O Socorro To Com Fome foi criado para estudantes, trabalhadores e pessoas com rotina corrida que desejam se alimentar bem sem perder tempo. Aqui você encontra pratos rápidos, fáceis, econômicos e deliciosos.
+</p>
+<a href="#receitas" class="btn">Explorar Receitas</a>
+</div>
+</section>
+
+<section id="categorias">
+<h2 class="section-title">Categorias</h2>
+<p class="section-subtitle">
+Escolha sua categoria favorita e encontre receitas perfeitas para qualquer momento do dia.
+</p>
+
+<div class="categorias-grid">
+
+<div class="categoria-card">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop">
+<h3>🍕 Lanches</h3>
+<p>Hambúrgueres, pizzas, sanduíches e lanches rápidos para matar a fome.</p>
+</div>
+
+<div class="categoria-card">
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop">
+<h3>🥗 Saudáveis</h3>
+<p>Receitas leves e nutritivas para manter uma alimentação equilibrada.</p>
+</div>
+
+<div class="categoria-card">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200&auto=format&fit=crop">
+<h3>🍝 Massas</h3>
+<p>Macarrões e pratos cremosos feitos de maneira prática e saborosa.</p>
+</div>
+
+<div class="categoria-card">
+<img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1200&auto=format&fit=crop">
+<h3>🍰 Sobremesas</h3>
+<p>Doces simples e rápidos para deixar o dia ainda melhor.</p>
+</div>
+
+</div>
+</section>
+
+<section id="receitas">
+<h2 class="section-title">Receitas Populares</h2>
+<p class="section-subtitle">
+Confira receitas rápidas e fáceis que podem ser preparadas em poucos minutos.
+</p>
+
+<div class="receitas-grid">
+
+<div class="receita-card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1200&auto=format&fit=crop">
+<div class="receita-content">
+<h3>Hambúrguer Artesanal</h3>
+<p><b>Ingredientes:</b> pão, carne, queijo cheddar, tomate e alface.</p>
+<p><b>Modo de preparo:</b> grelhe a carne, monte o hambúrguer e sirva com queijo derretido.</p>
+<span class="tempo">⏱ 15 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?q=80&w=1200&auto=format&fit=crop">
+<div class="receita-content">
+<h3>Macarrão Cremoso</h3>
+<p><b>Ingredientes:</b> macarrão, creme de leite, queijo parmesão e alho.</p>
+<p><b>Modo de preparo:</b> cozinhe o macarrão e misture com o molho cremoso.</p>
+<span class="tempo">⏱ 20 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1200&auto=format&fit=crop">
+<div class="receita-content">
+<h3>Panqueca de Frango</h3>
+<p><b>Ingredientes:</b> massa de panqueca, frango desfiado e molho.</p>
+<p><b>Modo de preparo:</b> recheie as panquecas e leve ao forno por 10 minutos.</p>
+<span class="tempo">⏱ 25 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop">
+<div class="receita-content">
+<h3>Pizza de Frigideira</h3>
+<p><b>Ingredientes:</b> massa pronta, queijo, presunto e molho de tomate.</p>
+<p><b>Modo de preparo:</b> monte a pizza e cozinhe na frigideira tampada.</p>
+<span class="tempo">⏱ 12 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/sanduba-620x407.png"">
+<div class="receita-content">
+<h3>Sanduíche Natural</h3>
+<p><b>Ingredientes:</b> pão integral, frango desfiado, alface e maionese.</p>
+<p><b>Modo de preparo:</b> misture os ingredientes e monte o sanduíche.</p>
+<span class="tempo">⏱ 8 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/omelete-de-Frango-Desfiado-Vapza.jpg" alt="">
+<div class="receita-content">
+<h3>Omelete Simples</h3>
+<p><b>Ingredientes:</b> ovos, queijo, tomate e orégano.</p>
+<p><b>Modo de preparo:</b> bata os ovos e cozinhe na frigideira.</p>
+<span class="tempo">⏱ 7 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/frango_grelhado_-_blog-1-1.jpg" alt="">
+<div class="receita-content">
+<h3>Frango Grelhado</h3>
+<p><b>Ingredientes:</b> peito de frango, alho e temperos.</p>
+<p><b>Modo de preparo:</b> tempere e grelhe até dourar dos dois lados.</p>
+<span class="tempo">⏱ 18 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/renata-imagem-receitas-bolo-de-caneca-de-chocolate-share.jpg" alt="">
+<div class="receita-content">
+<h3>Bolo de Caneca</h3>
+<p><b>Ingredientes:</b> farinha, chocolate, leite e açúcar.</p>
+<p><b>Modo de preparo:</b> misture tudo em uma caneca e leve ao micro-ondas.</p>
+<span class="tempo">⏱ 4 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/receita-de-tapioca-com-frango-requeijao.webp" alt="">
+<div class="receita-content">
+<h3>Tapioca Recheada</h3>
+<p><b>Ingredientes:</b> goma de tapioca, queijo e presunto.</p>
+<p><b>Modo de preparo:</b> aqueça a goma e adicione o recheio.</p>
+<span class="tempo">⏱ 5 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/primary_1f874595-2e07-434e-b03f-36c55690dfde.jpg" alt="">
+<div class="receita-content">
+<h3>Hot Dog Especial</h3>
+<p><b>Ingredientes:</b> pão, salsicha, molho e batata palha.</p>
+<p><b>Modo de preparo:</b> cozinhe a salsicha e monte o lanche.</p>
+<span class="tempo">⏱ 10 minutos</span>
+</div>
+</div>
+
+
+<div class="receita-card">
+<img src="img/Feijao-Tropeiro-1.jpeg" alt="">
+<div class="receita-content">
+<h3>Feijão Tropeiro</h3>
+<p><b>Ingredientes:</b> feijão, bacon, linguiça, farinha e ovos.</p>
+<p><b>Modo de preparo:</b> refogue os ingredientes e misture com a farinha até ficar crocante.</p>
+<span class="tempo">⏱ 30 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/frango-a-parmegiana-1906.jpg" alt="">
+<div class="receita-content">
+<h3>Parmegiana de Frango</h3>
+<p><b>Ingredientes:</b> filé de frango, queijo, molho e farinha de rosca.</p>
+<p><b>Modo de preparo:</b> empane o frango, frite e finalize com queijo e molho.</p>
+<span class="tempo">⏱ 35 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/iStock-543343972.webp" alt="">
+<div class="receita-content">
+<h3>Churrasco na Frigideira</h3>
+<p><b>Ingredientes:</b> carne bovina, alho, sal grosso e manteiga.</p>
+<p><b>Modo de preparo:</b> sele a carne em fogo alto e finalize com manteiga.</p>
+<span class="tempo">⏱ 25 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/Salmao-grelhado-1.webp" alt="">
+<div class="receita-content">
+<h3>Salmão Grelhado</h3>
+<p><b>Ingredientes:</b> salmão, limão, ervas finas e azeite.</p>
+<p><b>Modo de preparo:</b> tempere o salmão e grelhe até dourar.</p>
+<span class="tempo">⏱ 22 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/risoto-tres-queijos.jpg" alt="">
+<div class="receita-content">
+<h3>Risoto de Queijo</h3>
+<p><b>Ingredientes:</b> arroz arbóreo, queijo parmesão e manteiga.</p>
+<p><b>Modo de preparo:</b> cozinhe lentamente mexendo até ficar cremoso.</p>
+<span class="tempo">⏱ 28 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/isca-de-carne-com-cebola-na-manteiga-500x500.jpg" alt="">
+<div class="receita-content">
+<h3>Carne Acebolada</h3>
+<p><b>Ingredientes:</b> carne, cebola, alho e molho shoyu.</p>
+<p><b>Modo de preparo:</b> grelhe a carne e adicione cebolas caramelizadas.</p>
+<span class="tempo">⏱ 20 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/cafe-da-manha-1642012355257_v2_450x450.jpg" alt="">
+<div class="receita-content">
+<h3>Café da Manhã Completo</h3>
+<p><b>Ingredientes:</b> ovos, pão, frutas e café.</p>
+<p><b>Modo de preparo:</b> prepare os ovos e monte um café reforçado.</p>
+<span class="tempo">⏱ 10 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/6699d08c8e6cd92db601741e0038.jpg" alt="">
+<div class="receita-content">
+<h3>Lasanha de Carne</h3>
+<p><b>Ingredientes:</b> massa, carne moída, queijo e molho.</p>
+<p><b>Modo de preparo:</b> monte as camadas e asse até gratinar.</p>
+<span class="tempo">⏱ 40 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/milk-shake-caseiro-1.jpg" alt="">
+<div class="receita-content">
+<h3>Milkshake de Morango</h3>
+<p><b>Ingredientes:</b> sorvete, leite e morangos.</p>
+<p><b>Modo de preparo:</b> bata tudo no liquidificador até ficar cremoso.</p>
+<span class="tempo">⏱ 5 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/Brownie-de-chocolate.png" alt="">
+<div class="receita-content">
+<h3>Brownie de Chocolate</h3>
+<p><b>Ingredientes:</b> chocolate, manteiga, ovos e farinha.</p>
+<p><b>Modo de preparo:</b> misture tudo e asse até ficar macio por dentro.</p>
+<span class="tempo">⏱ 30 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/5927200dab579e1144c4afa6f6c8.png" alt="">
+<div class="receita-content">
+<h3>Batata Frita Crocante</h3>
+<p><b>Ingredientes:</b> batatas, óleo e sal.</p>
+<p><b>Modo de preparo:</b> frite as batatas até dourarem e ficarem crocantes.</p>
+<span class="tempo">⏱ 15 minutos</span>
+</div>
+</div>
+
+<div class="receita-card">
+<img src="img/vitamina-de-banana-capa.webp" alt="">
+<div class="receita-content">
+<h3>Vitamina Energética</h3>
+<p><b>Ingredientes:</b> banana, aveia, leite e mel.</p>
+<p><b>Modo de preparo:</b> bata todos os ingredientes no liquidificador.</p>
+<span class="tempo">⏱ 4 minutos</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="contato" id="contato">
+<div class="contato-container">
+
+<div>
+<h2 style="font-size:3rem;margin-bottom:20px;">Entre em Contato 📩</h2>
+<p style="line-height:1.9;">
+Gostou do nosso projeto? Envie sugestões de receitas ou deixe sua opinião.
+Nosso objetivo é ajudar pessoas com rotina corrida a encontrarem refeições práticas e deliciosas.
+</p>
+</div>
+
+<form>
+<input type="text" placeholder="Digite seu nome">
+<input type="email" placeholder="Digite seu e-mail">
+<textarea placeholder="Digite sua mensagem"></textarea>
+<button type="button" onclick="mensagem()">Enviar Mensagem</button>
+</form>
+
+</div>
+</section>
+
+<footer>
+<h3> Socorro To Com Fome</h3>
+<p>Projeto acadêmico desenvolvido para receitas rápidas e práticas.</p>
+<p style="margin-top:10px;">© 2026 - Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function mensagem(){
+alert('Mensagem enviada com sucesso! 🍔');
+}
+</script>
+
+</body>
+</html>
